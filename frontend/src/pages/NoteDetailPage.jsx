@@ -49,7 +49,7 @@ const NoteDetailPage = () => {
     try {
       await api.put(`/notes/${id}`, note);
       toast.success("Note  updated successfully");
-      navigate('/')
+      navigate("/");
     } catch (error) {
       console.log("Error saving the note", error);
       toast.error("Failed to update note");

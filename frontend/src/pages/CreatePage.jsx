@@ -7,7 +7,7 @@ const CreatePage = () => {
   const [title, settitle] = useState("");
   const [content, setcontent] = useState("");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate;
+  const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim() || !content.trim()) {
@@ -25,6 +25,7 @@ const CreatePage = () => {
       navigate("/");
     } catch (error) {
       console.log("Error in creating note", error);
+      toast.error("Error in creating note");
       if (error.response.status === 429) {
         toast.error("slow down! you are creating notes to fast", {
           duration: 4000,
